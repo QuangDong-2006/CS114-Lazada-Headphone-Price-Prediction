@@ -61,5 +61,7 @@ chinh_thuc = df[(df.la_tai_nghe == 1) & (df.co_chi_tiet == 1) & (df.trung_lap ==
 - Không dùng phân tích: `chat_response_rate` (trống), `is_sponsored` / `in_stock` / `is_freeship` (hằng số), `star_1..5` (chỉ 48 dòng), các cột id và chuỗi gốc — xem cột `dung_phan_tich` trong từ điển.
 - `seller_id`, `shop_id`, `category_ids`, `brand_id`, `sku_id` vẫn trống ở 28,8% dòng đợt 2 (không khớp JSON) – chỉ là mã số.
 - `price` lệch phải mạnh → cân nhắc log(price) khi huấn luyện mô hình.
-- `lazada_sach.csv` được tạo từ **bản cũ**: cần chạy lại `notebooks/01_chuan_bi_du_lieu.ipynb` (hàm `chung.lam_sach` đã thử chạy được trên bản mới: 1544 dòng sau làm sạch).
+- `lazada_sach.csv` đã tạo lại từ bản này (29/11) bằng `notebooks/01_chuan_bi_du_lieu.ipynb`: **1544 dòng × 86 cột**. Đồ án ML dùng file này (đọc bằng `chung.doc_du_lieu_sach()`), không dùng bộ lọc "1500 dòng" ở trên.
+- `shipping_fee` trong file thô có **98 dòng sai** (bộ cào lấy nhầm mốc "Miễn phí vận chuyển khi mua từ 529.000 ₫" khi phí là "Miễn phí"); `n_variants` có 17 dòng bị nhân bình phương (tới 676). Cả hai đã sửa trong `lazada_sach.csv` (luật C7, C8 của `chung.lam_sach`).
+- `pd.read_csv` thường vẫn đọc các cột mã số thành số thực (`123.0`) vì có ô trống → dùng `chung.doc_du_lieu_tho()`.
 - Không chứa thông tin cá nhân người mua; tên shop, giá, đánh giá là thông tin công khai trên trang.

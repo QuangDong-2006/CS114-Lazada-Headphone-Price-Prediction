@@ -1,6 +1,6 @@
 # Pipeline đồ án Machine Learning – Dự đoán giá tai nghe Bluetooth trên Lazada
 
-Cập nhật: 26/11/2026. **Hạn nộp: 06/12/2026 (10 ngày, xem lịch ở mục 3).** Nhóm 3 người, mỗi người phụ trách một mô hình. Dùng chung bộ dữ liệu tự thu thập của đồ án DS111 (Lazada, tai nghe Bluetooth).
+Cập nhật: 29/11/2026. **Hạn nộp: 06/12/2026 (10 ngày, xem lịch ở mục 3).** Nhóm 3 người, mỗi người phụ trách một mô hình. Dùng chung bộ dữ liệu tự thu thập của đồ án DS111 (Lazada, tai nghe Bluetooth).
 
 Ký hiệu: ✅ có sẵn từ dữ liệu đã cào · ⬜ cần làm · ⭐ phần nâng cao, làm nếu còn thời gian
 
@@ -65,35 +65,40 @@ Nên viết một câu như trên vào báo cáo cả hai môn để chủ độ
   - Luôn báo cáo thêm điểm KFold ngẫu nhiên bên cạnh để cho thấy chênh lệch.
 - ⭐ Bài toán phụ: phân loại phân khúc giá (rẻ / trung / cao) để có thêm thang đo phân loại (F1, confusion matrix). Chỉ làm nếu thầy yêu cầu có cả phân loại.
 
-### B1. Làm sạch dữ liệu ✅ (Người 1) (26–27/11: notebook 01 mục B1, hàm `chung.lam_sach()`, đầu ra `data/lazada_sach.csv`)
+### B1. Làm sạch dữ liệu ✅ (Người 1) (26–29/11: notebook 01 mục B1, hàm `chung.lam_sach()`, đầu ra `data/lazada_sach.csv`)
 
 - Nguồn: tự cào Lazada.vn (Python `requests` cho trang tìm kiếm, Agent AI đọc trang chi tiết). Code và log trong `DoAn_DS111/scraper/`.
-- **Bộ dùng chính thức: `data/raw/lazada_tai_nghe_1500.csv`** (1.550 dòng × 73 cột, 323–330 shop, 5 từ khóa tìm kiếm). Bộ 444 dòng cũ chỉ dùng để vẽ learning curve ở B7. Không dựa vào `data/clean/` của DS111 (không có trong thư mục này).
-- Toàn bộ luật nằm trong `chung.lam_sach()`, trả về dữ liệu sạch + nhật ký số dòng bỏ + nhật ký số ô bị sửa (đưa thẳng vào báo cáo). Luật chỉ dùng thông tin của từng dòng, ngưỡng là hằng số → làm trước khi chia, không rò rỉ. B1 chỉ sửa cái **sai**; chọn cột, điền khuyết, cắt trần, log thuộc B2/B3.
-- **A. Chuẩn hóa chuỗi**
-  - A1. Bỏ BOM, tab, khoảng trắng thừa ở tên, shop, brand, nơi bán, thông số.
+- **Bộ dùng chính thức: `data/raw/lazada_tai_nghe_1500.csv`, bản 29/11** (1.550 dòng × 80 cột, 338 tên shop, 5 từ khóa tìm kiếm; đã lấy lại JSON tìm kiếm cho đợt 2 và cào lại trang chi tiết bị timeout, xem `data/README.md`). Trang chi tiết thô `data/raw/details_dom/*.json` (1.348 sản phẩm) dùng để sửa lỗi bộ cào (luật C8). Bộ 444 dòng cũ chỉ dùng để vẽ learning curve ở B7. Không dựa vào `data/clean/` của DS111.
+- **Cách gọi:** `raw = chung.doc_du_lieu_tho()` (cột mã số đọc dạng chuỗi), `dom = chung.doc_dom()`, `sach, nk_dong, nk_sua = chung.lam_sach(raw, dom)`. Đọc file sạch bằng `chung.doc_du_lieu_sach()`, **không** dùng `pd.read_csv` trực tiếp (mã số sẽ thành `123.0`).
+- Toàn bộ luật nằm trong `chung.lam_sach()`, trả về dữ liệu sạch + nhật ký số dòng bỏ + nhật ký số ô bị sửa (đưa thẳng vào báo cáo). Luật chỉ dùng thông tin của từng dòng (ngưỡng là hằng số, DOM là trang của chính sản phẩm đó) → làm trước khi chia, không rò rỉ. B1 chỉ sửa cái **sai**; chọn cột, điền khuyết, cắt trần, log thuộc B2/B3.
+- **A. Chuẩn hóa định dạng**
+  - A0. Cột mã số (`item_id`, `sku_id`, `brand_id`, `seller_id`, `shop_id`) dạng chuỗi, không còn đuôi `.0`.
+  - A1. Mọi cột chữ: Unicode NFC, bỏ BOM, `\xa0`, ký tự vô hình, tab, khoảng trắng thừa.
   - A2. Giá trị giữ chỗ → trống: "Info Unavailable" (126 ô trở kháng), "Khác", "default", "Không áp dụng", "No", "Not Rated"…
-  - A3. **Gộp cách viết tên shop.** Shop lớn nhất *Prime Supply_Play Life* (238 dòng) bị tách 2 tên chỉ vì dấu cách ở đầu → nếu không sửa, GroupKFold coi là 2 shop và rò rỉ. 330 → 325 shop.
+  - A3. **Gộp cách viết tên shop.** Shop lớn nhất *Prime Supply_Play Life* (291 dòng, ~19%) bị tách 2 tên chỉ vì dấu cách ở đầu → nếu không sửa, GroupKFold coi là 2 shop và rò rỉ. 338 → 335 shop.
   - A4. "Hồ Chí Minh" → "Thành phố Hồ Chí Minh".
 - **B. Bỏ dòng**
   1. Trùng `item_id`: 0.
-  2. **Tin đăng trùng** (cùng tên + shop + giá, khác `item_id`): 4 cặp → bỏ 4 bản sao. Cùng tên + shop nhưng khác giá thì giữ.
+  2. **Tin đăng trùng** (cùng tên + shop + giá, khác `item_id`): 4 nhóm (9 dòng) → bỏ 5 bản sao. Cùng tên + shop nhưng khác giá thì giữ (cột `trung_lap` của bộ thô đánh dấu cả các dòng này, 13 dòng; không dùng để bỏ).
   3. **Ngoại lệ giá** = hàng rào Tukey 3×IQR trên log10(giá) ≈ 2.921 – 20.141.427 đ, làm tròn **3.000 – 20.000.000 đ** (thay mốc 30k–20tr cũ).
      - Đầu cao: chỉ loại Kinera 77,2 triệu (gấp 5,2 lần giá kế tiếp, 0 lượt bán, 0 đánh giá, không bảo hành). Tai nghe 5–15 triệu đều là flagship thật có người mua → giữ.
      - Đầu thấp: mốc 30k **không có cơ sở** (không quy tắc thống kê nào cho cận dưới gần 30k, không có khoảng trống giá) → bỏ mốc.
      - Không dùng 1,5×IQR vì nó loại 20 tai nghe cao cấp thật.
-  - **Không bỏ dòng "không phải tai nghe"**: 35 dòng danh mục lạ ("Mật Ong", "Thắt lưng nữ"…) đọc tên đều là tai nghe thật; không có tai nghe chỉ có dây.
-- **C. Sửa giá trị sai** (đặt trống, không bỏ dòng)
-  - C1. `product_type` sai danh mục → trống, cờ `sai_danh_muc` (35 dòng).
-  - C2. Sai đơn vị: trở kháng ghi `mm` (cỡ driver) / `dB` (độ nhạy); giờ pin ghi "Chờ" (thời gian chờ).
-  - C3. Ngoài khoảng hợp lệ (`chung.KHOANG_HOP_LE`): Bluetooth 4,0–6,1 · giờ pin 1–100 (cụm 15 tai nghe i12/Pro4 ~60k khai 220 giờ) · trở kháng 4–200 Ω (300 Ω là thông số tai nghe có dây) · bảo hành 0–60 tháng.
-  - C4. Thương hiệu: gộp "OEM", "TWS", "Nobard" → "No Brand"; gộp hoa/thường (FIIL/fiil, Shuke/SHUKE).
-  - C5. Điền thương hiệu trống từ tiền tố tên "X | …" (tiền tố khớp brand 98% khi có cả hai): trống 361 → 299.
-  - C6. Viết hoa mã IP (ip54 → IP54).
-- **D. Cờ:** `sai_danh_muc`, `thieu_chi_tiet` (timeout/app_only, không có thông số), `dot_cao` (13/11 hay 19/11).
-- Ghi nhận nhưng **chuyển B2**: cột trống 100% / 1 giá trị, cột chỉ có ở đợt 13/11, `n_variants` tới 676, phí ship > 300k, 3 dòng bảo hành mâu thuẫn.
-- Notebook có ô kiểm tra tự động (10 điều kiện, `assert`) để ai sửa `lam_sach()` làm hỏng là biết ngay.
-- **Kết quả: 1.550 → 1.545 dòng**, 325 shop có tên, 150 dòng thiếu tên shop, giá 15.000 – 14.990.000 đ.
+  - **Không bỏ dòng "không phải tai nghe"**: 37 dòng danh mục lạ ("Mật Ong", "Thắt lưng nữ"…) đọc tên đều là tai nghe thật; không có tai nghe chỉ có dây. **Giữ cả 37 dòng thiếu chi tiết** (timeout/app_only): vẫn có tên, giá, nơi bán.
+- **C. Sửa giá trị sai** (sửa hoặc đặt trống, không bỏ dòng)
+  - C1. `product_type` sai danh mục → trống, cờ `sai_danh_muc` (37 dòng).
+  - C2. Sai đại lượng: trở kháng ghi `mm` (cỡ driver) / `dB` (độ nhạy); giờ pin ghi "Chờ" (thời gian chờ).
+  - C3. Ngoài khoảng hợp lệ (`chung.KHOANG_HOP_LE`): Bluetooth 4,0–6,1 · giờ pin 1–100 (cụm 15 tai nghe i12/Pro4 ~60k khai 220 giờ) · trở kháng 4–200 Ω (300 Ω là thông số tai nghe có dây) · bảo hành 0–60 tháng · phí ship 0–100.000 đ.
+  - C4. Thương hiệu: gộp "OEM", "TWS", "Nobard" → "No Brand"; gộp hoa/thường.
+  - C5. Thương hiệu lấy từ tên: (a) brand trống ← tiền tố "X | …" (khớp brand 98% khi có cả hai); (b) **brand gắn sai** (không xuất hiện trong tên, trong khi tên nêu đúng một hãng tai nghe đã biết, bỏ qua dạng "tương thích với X") ← hãng trong tên: 11 dòng, vd *Sennheiser MOMENTUM 4* gắn "OtterBox", 4 tai nghe Hoco/JBL/Soundcore gắn "TKT PUMPS…". Không áp dụng cho No Brand (tên có "Sony" mà khai No Brand thường là hàng nhái). Cờ `brand_tu_ten`.
+  - C6. Thông số dạng chữ: viết hoa mã IP; `driver_type` bỏ token rác ("Cutequeen", "UK:28G/US:28F/Int:60H"…) và gộp song ngữ về 7 tên chuẩn (`chung.DRIVER_CHUAN`, 2 loại trong 1 ô → Hybrid); `bluetooth_version` bỏ rác "Nic Sheff"; `warranty` "Năm" → "năm".
+  - C7. **`n_variants` bị nhân bình phương** (lỗi bộ cào: một nhóm phân loại bị đọc 2 lần, `variant_names` liệt kê mỗi mục đúng 2 lần): 27 mục → 676 = 26². Sửa về số mục khác nhau: 17 dòng, max 676 → 68.
+  - C8. **`shipping_fee` lấy nhầm mốc freeship** (lỗi bộ cào: phí là chữ "Miễn phí" thì bộ cào lấy số ₫ kế tiếp, tức mốc "Miễn phí vận chuyển khi mua từ 529.000 ₫"): đọc lại từ trang chi tiết (87 dòng), không có trang chi tiết mà phí = mốc freeship → 0 đ (11 dòng Prime Supply), 1 dòng 1,928 triệu → trống. Tương quan với log giá **+0,34 → −0,30** (lỗi này làm đảo dấu). Cờ `ship_tu_dom`.
+  - C9. `is_lazmall` trống ← `is_authentic_guarantee` (ở đợt 13/11 hai cột trùng 441/441 dòng).
+- **D. Cờ:** `sai_danh_muc`, `brand_tu_ten`, `ship_tu_dom`, `thieu_chi_tiet` (timeout/app_only, 37 dòng), `dot_cao` (13/11 hay 19/11).
+- Ghi nhận nhưng **chuyển B2**: cột trống 100% / 1 giá trị; mã số chỉ có ~71% ở đợt 2; `is_lazmall` ≈ `is_authentic_guarantee` (chỉ giữ một); `n_variants` sau C7 tới 68; 137 dòng trống phí ship; 3 dòng bảo hành mâu thuẫn.
+- Notebook có ô kiểm tra tự động (15 điều kiện, `assert`) để ai sửa `lam_sach()` làm hỏng là biết ngay.
+- **Kết quả: 1.550 → 1.544 dòng × 86 cột**, 335 shop có tên, 30 dòng thiếu tên shop, giá 15.000 – 14.990.000 đ.
 
 ### B2. EDA hướng Machine Learning ⬜
 
@@ -102,9 +107,10 @@ Không lặp lại EDA của DS111. Chỉ làm những gì phục vụ mô hình
 - **Kiểm tra rò rỉ dữ liệu:** `original_price` (giá gốc × giảm giá = giá), lượt bán, số đánh giá, điểm sao, tỉ lệ mua lại đều **phải loại**, vì sản phẩm mới chưa có hoặc chúng chứa luôn đáp án.
 - Tỉ lệ khuyết từng cột → quyết định điền giá trị hay thêm cờ khuyết.
 - Số mức của biến phân loại (thương hiệu ~80 mức) → gộp mức hiếm.
-- **Trùng lặp gần giống:** cùng shop đăng nhiều sản phẩm gần như giống hệt (tên khác vài chữ). 5 shop lớn nhất chiếm ~32% số dòng (1 shop > 200 dòng). Đây là lý do dùng CV theo nhóm ở B4.
-- **Cột khuyết theo đợt cào, không theo sản phẩm:** `is_lazmall`, `is_freeship`, `in_stock`, `shop_id`… trống 71% vì đợt cào 19/11 không lấy. **Loại khỏi đặc trưng** (nếu thêm cờ khuyết, mô hình chỉ học được "dòng thuộc đợt nào").
-- **Ngưỡng ngoại lệ cho cột số:** đã làm ở B1 (luật C2–C3, giá trị sai → trống). B2 chỉ còn: `n_variants` cắt trần 20; `shipping_fee`, `store_sold_num` lấy log.
+- **Trùng lặp gần giống:** cùng shop đăng nhiều sản phẩm gần như giống hệt (tên khác vài chữ). 5 shop lớn nhất chiếm ~38% số dòng (Prime Supply_Play Life 286 dòng sau làm sạch). Đây là lý do dùng CV theo nhóm ở B4.
+- **Cột khuyết theo đợt cào, không theo sản phẩm:** bản 29/11 đã bổ sung `is_lazmall` cho đợt 19/11 (còn trống 2%), nhưng `sku_id`, `brand_id`, `shop_id`, `seller_id` vẫn chỉ có ~71% ở đợt 2 → không làm đặc trưng (mã số; nếu thêm cờ khuyết, mô hình chỉ học được "dòng thuộc đợt nào"). `is_freeship`, `in_stock` là hằng số → bỏ.
+- **`is_lazmall` và `is_authentic_guarantee` gần như một biến** (trùng 100% ở đợt 13/11) → chỉ giữ một, làm lại KB-C-05.
+- **Ngưỡng ngoại lệ cho cột số:** đã làm ở B1 (luật C2–C3, giá trị sai → trống). B2 chỉ còn: `n_variants` cắt trần 20 (sau C7 max 68); `store_sold_num` lấy log; `shipping_fee` đã đúng sau C8 (0–84.600 đ, 107 dòng 0 đ) → cân nhắc cờ freeship thay vì log.
 - **Đầu ra của B2 (hạn 27/11):** bảng "cột giữ / bỏ / lý do" gửi Người 1 để làm B3.
 
 ### B3. Feature engineering và tiền xử lý (Pipeline dùng chung) ⬜
@@ -114,8 +120,8 @@ Không lặp lại EDA của DS111. Chỉ làm những gì phục vụ mô hình
 | Nhóm | Đặc trưng |
 |---|---|
 | Thương hiệu | `brand` (gộp mức < 5 sản phẩm thành "Khác"), `brand_group`, `has_brand` |
-| Sản phẩm | `product_group`, `bluetooth_version_num`, `battery_hours_clean`, `impedance_ohm`, `waterproof_group`, `waterproof_ip`, `warranty_months`, `n_variants_capped` |
-| Shop / kênh bán | `is_authentic_guarantee`, `warranty_type`, `top_seller` (nhãn "Top" trong `seller_tags_raw`), `location_group` (HCM / Hà Nội / tỉnh khác / nước ngoài: China, Hong Kong, "Nước ngoài"), `log_store_sold`, `positive_seller_rating`, `ship_on_time_rate`, `shop_age_years`, `log_shipping_fee`. **Không dùng `is_lazmall`** (khuyết 71%, xem B2) |
+| Sản phẩm | `product_group`, `driver_type` (đã chuẩn hóa ở C6), `bluetooth_version_num`, `battery_hours_clean`, `impedance_ohm`, `waterproof_group`, `waterproof_ip`, `warranty_months`, `n_variants_capped` |
+| Shop / kênh bán | `is_authentic_guarantee`, `warranty_type`, `top_seller` (nhãn "Top" trong `seller_tags_raw`), `location_group` (HCM / Hà Nội / tỉnh khác / nước ngoài: China, Hong Kong, "Nước ngoài"), `log_store_sold`, `positive_seller_rating`, `ship_on_time_rate`, `shop_age_years`, `shipping_fee` (đã sửa ở C8) / cờ freeship. `is_lazmall` **hoặc** `is_authentic_guarantee`, không dùng cả hai (xem B2) |
 | Khuyến mãi | `discount_pct`, `has_discount` (chỉ dùng % giảm, không dùng giá gốc) |
 | Cờ khuyết | các cột `has_*` đi kèm cột số thiếu nhiều |
 | **Từ tên sản phẩm (regex)** | có ANC / chống ồn, ENC / mic, gaming / độ trễ thấp, Pro / Max / Ultra, thể thao, sạc không dây, số giờ pin và phiên bản Bluetooth ghi trong tên |
@@ -134,7 +140,7 @@ Không lặp lại EDA của DS111. Chỉ làm những gì phục vụ mô hình
 
 ### B4. Giao thức đánh giá ⬜
 
-- **Nhóm (groups) = `seller_name`.** Dòng thiếu tên shop (150 dòng timeout) được gán nhóm riêng `"unknown_" + item_id`, tức mỗi dòng là một nhóm.
+- **Nhóm (groups) = `seller_name`.** Dòng thiếu tên shop (30 dòng, phần lớn timeout) được gán nhóm riêng `"unknown_" + item_id`, tức mỗi dòng là một nhóm.
 - **Tập test ~20% số dòng, chia theo shop**, để mô hình không "học thuộc" sản phẩm cùng shop rồi gặp lại ở test. **Không dùng `GroupShuffleSplit(test_size=0.2)`**: nó lấy 20% số *shop*, mà shop lớn có > 200 dòng nên test chỉ còn ~12% dòng. Thay bằng: xáo dữ liệu (`random_state=42`) → `GroupKFold(n_splits=5)` → lấy 1 phần làm test (~300 dòng). Kiểm tra lại: 0 shop chung giữa train và test. Khóa lại, chỉ mở một lần ở B7.
 - **Kiểm chứng chéo trên 80% còn lại:** `GroupKFold(n_splits=5)` theo shop. So thêm với `KFold` thường để cho thấy kết quả bị "đẹp giả" bao nhiêu khi bỏ qua nhóm. Đây là điểm ML đáng giá để trình bày.
 - Tinh chỉnh siêu tham số chỉ dùng CV trên tập train.
@@ -293,7 +299,7 @@ Mọi thử nghiệm đều ghi vào **nhật ký** (bảng mẫu ở 4.5), kể
 | KB-C-02 | `GroupShuffleSplit(test_size=0.2)` có cho đủ 20% test? | Đếm số dòng test | Chỉ 181/1.523 dòng (**12%**), vì 1 shop > 200 dòng | Đổi sang GroupKFold lấy 1/5 → 305 dòng (20%), 0 shop chung |
 | KB-C-03 | Mốc điểm phải thắng là bao nhiêu? | 4 baseline, GroupKFold | RMSE log: Dummy 0,439 · Trung vị theo thương hiệu 0,380 · Linear 0,343 · Ridge (α=3) + TF-IDF tên **0,307** (R² 0,49) | Mốc cho B6: RMSE log < 0,307 |
 | KB-C-04 | Luật "trung vị theo thương hiệu" có đáng tin? | KFold ngẫu nhiên vs GroupKFold | R² 0,51 vs **0,23** | Thương hiệu bị lẫn với shop; minh chứng cho chia theo shop |
-| KB-C-05 | Có dùng được `is_lazmall`? | Kiểm tra tỉ lệ khuyết theo đợt cào | Trống 71%, toàn bộ thuộc đợt 19/11 | Loại khỏi đặc trưng |
+| KB-C-05 | Có dùng được `is_lazmall`? | Kiểm tra tỉ lệ khuyết theo đợt cào | Trống 71%, toàn bộ thuộc đợt 19/11 | Loại khỏi đặc trưng. **29/11: hết hiệu lực**, bản dữ liệu mới chỉ trống 2% và trùng `is_authentic_guarantee` → B2 làm lại |
 | KB-C-06 | Tên sản phẩm có thông tin giá không? | Thêm TF-IDF tên vào mô hình tuyến tính | RMSE log 0,343 → 0,307 | Giữ TF-IDF; khoảng cách train–CV tăng (0,19 vs 0,31) → cần điều chuẩn |
 
 ### 4.2 Kịch bản chung (GĐ1, 27–28/11, chạy bằng Ridge làm mô hình đo)
@@ -306,7 +312,7 @@ Mọi thử nghiệm đều ghi vào **nhật ký** (bảng mẫu ở 4.5), kể
 | KB-C-10 | Cờ khuyết | `add_indicator=True` vs `False` | Người 1 |
 | KB-C-11 | Gộp thương hiệu hiếm | `min_frequency` = 3 / 5 / 10 | Người 1 |
 | KB-C-12 | TF-IDF | unigram vs uni+bigram; `min_df` 2 / 3 / 5; có/không bỏ dấu | Người 2 |
-| KB-C-13 | Dòng timeout (thiếu chi tiết) | giữ vs bỏ 150 dòng | Người 2 |
+| KB-C-13 | Dòng timeout (thiếu chi tiết) | giữ vs bỏ 37 dòng | Người 2 |
 
 ### 4.3 Kịch bản theo mô hình (GĐ2, 29/11–02/12)
 
@@ -335,7 +341,7 @@ Mỗi người kết thúc GĐ2 bằng **một dòng "mô hình tốt nhất"** 
 |---|---|
 | KB-E-01 | So 3 mô hình tốt nhất + baseline trên cùng 5 fold; t-test ghép cặp nhất vs nhì |
 | KB-E-02 | VotingRegressor (trung bình) vs StackingRegressor (meta Ridge) vs mô hình đơn tốt nhất |
-| KB-E-03 | Learning curve: 444 dòng (bộ cũ) → 1.523 dòng |
+| KB-E-03 | Learning curve: 444 dòng (bộ cũ) → 1.544 dòng |
 | KB-E-04 | Mở tập test **một lần**: so điểm test với điểm CV của từng mô hình |
 | KB-E-05 | ⭐ Khoảng dự đoán: phân vị residual vs hồi quy phân vị (Gradient Boosting) |
 
@@ -384,13 +390,15 @@ Mỗi lần xong một phần: thêm một dòng vào 6.1, đánh dấu ✅ ở 
 | 26/11 | Huy | **B1** ✅ | Làm sạch 1.550 → 1.539 dòng (bỏ 11 dòng giá ngoài 30k–20tr). **Đổi luật:** 35 dòng danh mục lạ đều là tai nghe thật → giữ, xóa `product_type`, thêm cờ `sai_danh_muc`; thêm cờ `thieu_chi_tiet` (153 dòng timeout/app_only); làm sạch ký tự lạ trong tên | `notebooks/01_chuan_bi_du_lieu.ipynb` (mục B1), `chung.py` (`lam_sach`), `data/lazada_sach.csv` |
 | 27/11 | Huy | **B1** (sửa) | Thêm **dẫn chứng cho ngưỡng ngoại lệ giá**: so 5 quy tắc (Tukey 1,5/3×IQR, z-score, MAD), biểu đồ hàng rào, khoảng trống giá, đọc từng sản phẩm hai đầu. Đổi ngưỡng 30k–20tr → **Tukey 3×IQR trên log (3k–20tr)**: bỏ mốc 30k vì không có cơ sở; chỉ loại Kinera 77,2tr → còn **1.549 dòng** | `notebooks/01_chuan_bi_du_lieu.ipynb` (mục B1.1b), `chung.py` (`GIA_MIN`), `data/lazada_sach.csv`, `PIPELINE_DO_AN_ML.md` |
 | 27/11 | Huy | **B1** (làm lại kỹ) | Rà soát toàn bộ 73 cột rồi viết lại `lam_sach()` theo 4 nhóm luật: A chuẩn hóa chuỗi (**gộp tên shop bị tách vì dấu cách**, 330 → 325 shop, sửa rò rỉ GroupKFold), B bỏ dòng (**4 tin đăng trùng** + Kinera), C sửa giá trị sai (thông số sai đơn vị / ngoài khoảng hợp lệ, gộp và điền thương hiệu), D cờ. Mỗi luật có dẫn chứng; thêm nhật ký số ô bị sửa và 10 kiểm tra tự động. Còn **1.545 dòng** | `notebooks/01_chuan_bi_du_lieu.ipynb` (mục B1.0–B1.7), `chung.py` (`lam_sach`, `KHOANG_HOP_LE`, `GIA_TRI_RONG`, `BRAND_KHONG_TH`), `data/lazada_sach.csv`, `PIPELINE_DO_AN_ML.md` |
+| 29/11 | Huy | Dữ liệu | Cập nhật bộ thô 1.550 dòng × 80 cột: lấy lại JSON tìm kiếm cho đợt 2 (`is_lazmall`, brand, mã số), cào lại trang chi tiết timeout (150 → 37) | `data/lazada_tai_nghe_1500.csv`, `data/raw/`, `data/README.md` |
+| 29/11 | Huy | **B1** (chạy lại trên dữ liệu mới + sửa lỗi bộ cào) | Đối chiếu từng lỗi với trang chi tiết thô. Thêm: A0 mã số dạng chuỗi (`doc_du_lieu_tho/sach`), A1 NFC + `\xa0` ở mọi cột chữ, C5b **brand gắn sai** (11 dòng), C6 `driver_type` bỏ rác + gộp song ngữ, C7 **`n_variants` bị nhân bình phương** (17 dòng, max 676 → 68), C8 **`shipping_fee` lấy nhầm mốc freeship** (98 dòng, đọc lại từ `details_dom`; tương quan với log giá +0,34 → −0,30), C9 `is_lazmall` trống. 15 kiểm tra tự động. Còn **1.544 dòng × 86 cột** | `chung.py` (`lam_sach(raw, dom)`, `doc_dom`, `doc_du_lieu_tho`, `doc_du_lieu_sach`, `DRIVER_CHUAN`, `HANG_TAI_NGHE`), `notebooks/01_chuan_bi_du_lieu.ipynb` (mục B1.0–B1.9), `data/lazada_sach.csv`, `PIPELINE_DO_AN_ML.md` |
 
 ### 6.2 Trạng thái từng bước
 
 | Bước | Người phụ trách | Trạng thái | Hạn |
 |---|---|---|---|
 | B0 Bài toán + thang đo | Người 3 | ✅ Xong (Huy, 26/11) | 27/11 |
-| B1 Làm sạch | Người 1 | ✅ Xong (Huy, 26/11) | 27/11 |
+| B1 Làm sạch | Người 1 | ✅ Xong (Huy, 26/11; làm lại trên dữ liệu 29/11) | 27/11 |
 | B2 EDA hướng ML | Người 2 | ⬜ Chưa | 27/11 |
 | B3 Đặc trưng + `tao_preprocessor()` | Người 1 | ⬜ Chưa | 28/11 |
 | B4 Chia test + cột `fold` | Người 2 | ⬜ Chưa | 28/11 |
@@ -402,6 +410,6 @@ Mỗi lần xong một phần: thêm một dòng vào 6.1, đánh dấu ✅ ở 
 
 ### 6.3 Việc cần người khác biết
 
-- **Từ B1 cho cả nhóm:** dùng `chung.lam_sach()` hoặc đọc `data/lazada_sach.csv`, đừng tự lọc lại. Số dòng chính thức là **1.545** (các con số "1.523 dòng" ở mục 4.1 là của lần thử nhanh cũ; B5 sẽ chấm lại mốc 0,307).
-- **Cho Người 2 (B2):** `battery_hours_num` có giá trị 220h ở tai nghe 60k; `brand` viết không thống nhất (hoa/thường, trống dù tên có thương hiệu); `location` có cả "China" và "Nước ngoài".
+- **Từ B1 cho cả nhóm:** dùng `chung.lam_sach(raw, dom)` hoặc đọc `data/lazada_sach.csv` bằng `chung.doc_du_lieu_sach()`, đừng tự lọc lại (không dùng bộ lọc "1500 dòng" trong `data/README.md`: B1 giữ dòng timeout và dòng cùng tên khác giá). Số dòng chính thức là **1.544** (các con số "1.523 dòng" ở mục 4.1 là của lần thử nhanh cũ; B5 sẽ chấm lại mốc 0,307).
+- **Cho Người 2 (B2):** pin 220 giờ, brand, `driver_type`, phí ship, `n_variants` đã sửa ở B1. Còn lại cho B2: `location` có cả "China", "Hong Kong" và "Nước ngoài" (bộ thô có sẵn `location_nhom`); `is_lazmall` ≈ `is_authentic_guarantee` → chọn một; làm lại KB-C-05; 137 dòng trống phí ship.
 
