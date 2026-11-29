@@ -1,0 +1,81 @@
+﻿cot,mo_ta,nguon,kieu,pct_thieu_dot1,pct_thieu_dot2,pct_thieu_tong,dung_phan_tich,vi_du
+crawl_time,Thời điểm thu thập listing,Thông tin quá trình thu thập,chữ,0.0,0.0,0.0,không,2026-11-13 11:15:41
+search_page,Trang tìm kiếm,Thông tin quá trình thu thập,số,0.0,0.0,0.0,không,1
+rank_in_page,Vị trí trong trang,Thông tin quá trình thu thập,số,0.0,0.0,0.0,không,1
+item_id,Mã sản phẩm,Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),số,0.0,0.0,0.0,không,3026831742
+sku_id,Mã SKU mặc định,Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),số,0.0,28.8,20.5,không,14566150544
+name,Tên sản phẩm,Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),chữ,0.0,0.0,0.0,có,【Best Selling】Tai nghe  UGREEN Max5c khô
+brand,Thương hiệu,Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),chữ,0.0,1.8,1.3,có,UGREEN
+brand_id,Mã thương hiệu,Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),số,0.0,28.8,20.5,không,15054
+category_ids,Mã danh mục (nối |),Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),chữ,0.0,28.8,20.5,không,10100387|5009|4584
+price,Giá bán (VND),Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),số,0.0,0.0,0.0,có,862000
+original_price,Giá gốc (VND),Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),số,4.7,11.8,9.8,có,1099000
+discount_raw,% giảm (chuỗi gốc),Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),chữ,4.7,11.8,9.8,không,22% Off
+discount_pct,% giảm giá,Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),số,4.7,11.8,9.8,có,22.0
+rating_score,Điểm đánh giá TB,Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),số,5.6,47.3,35.4,có,4.9
+review_count,Số lượt đánh giá,Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),số,0.0,0.0,0.0,có,1593
+sold_raw,Lượt bán (chuỗi gốc),Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),chữ,8.8,46.7,35.8,không,7.9K Đã bán
+sold_num,Lượt bán (số),Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),số,8.8,9.2,9.1,có,7900
+location,Nơi gửi hàng,Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),chữ,0.5,0.0,0.1,có,Thành phố Hồ Chí Minh
+seller_name,Tên shop,Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),chữ,0.0,2.7,1.9,có,UGREEN Vietnam
+seller_id,Mã người bán,Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),số,0.0,28.8,20.5,không,200878512065
+shop_id,Mã shop,Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),số,0.0,28.8,20.5,không,4948151
+is_lazmall,LazMall (0/1),Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),0/1,0.0,2.7,1.9,có,1
+is_freeship,Freeship (0/1),Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),0/1,0.0,0.0,0.0,không,1
+is_sponsored,Quảng cáo (0/1),Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),0/1,0.0,0.0,0.0,không,0
+in_stock,Còn hàng (0/1),Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),0/1,0.0,0.0,0.0,không,1
+url,Đường dẫn,Trang tìm kiếm (đợt 1: JSON; đợt 2: chữ trên thẻ sản phẩm),chữ,0.0,0.0,0.0,không,https://www.lazada.vn/products/pdp-i3026
+category_path,Đường dẫn danh mục,Trang chi tiết sản phẩm,chữ,0.7,3.1,2.4,có,Âm thanh > Các loại tai nghe > Tai nghe 
+product_type,Loại tai nghe (danh mục cấp 3),Trang chi tiết sản phẩm,chữ,0.7,3.1,2.4,có,Tai nghe chụp tai cỡ lớn
+positive_seller_rating,% đánh giá tích cực của shop,Trang chi tiết sản phẩm,số,1.1,4.8,3.7,có,99.0
+ship_on_time_rate,% giao nhanh/đúng hạn,Trang chi tiết sản phẩm,số,19.6,13.2,15.0,có,100.0
+chat_response_rate,% phản hồi chat (không có),Trang chi tiết sản phẩm,chữ,100.0,100.0,100.0,không,
+response_time_raw,Thời gian phản hồi chat (chuỗi),Trang chi tiết sản phẩm,chữ,48.6,59.5,56.4,có,Phản hồi nhanh: Trung bình 8 phút
+store_sold_raw,Tổng đã bán của shop (chuỗi),Trang chi tiết sản phẩm,chữ,14.2,18.4,17.2,không,49.3K đã bán tại cửa hàng
+store_sold_num,Tổng đã bán của shop (số),Trang chi tiết sản phẩm,số,14.2,18.4,17.2,có,49300
+repurchase_rate,% khách mua lại,Trang chi tiết sản phẩm,số,50.9,25.3,32.6,có,32.0
+returning_customers,Số khách quay lại,Trang chi tiết sản phẩm,số,54.5,37.5,42.4,có,606
+seller_tags_raw,Nhãn shop (chuỗi gốc),Trang chi tiết sản phẩm,chữ,0.9,3.7,2.9,không,Top 1 người bán ngành Thiết bị theo dõi 
+is_new_seller,Shop mới (0/1),Trang chi tiết sản phẩm,0/1,0.7,3.1,2.4,có,0
+rating_avg_detail,Điểm TB (trang chi tiết),Trang chi tiết sản phẩm,số,6.3,48.2,36.2,có,4.9
+rating_count_detail,Số đánh giá (trang chi tiết),Trang chi tiết sản phẩm,số,0.7,3.1,2.4,có,1593
+star_5,Số đánh giá 5 sao,Trang chi tiết sản phẩm,số,89.2,100.0,96.9,không,1540
+star_4,Số đánh giá 4 sao,Trang chi tiết sản phẩm,số,89.2,100.0,96.9,không,30
+star_3,Số đánh giá 3 sao,Trang chi tiết sản phẩm,số,89.2,100.0,96.9,không,9
+star_2,Số đánh giá 2 sao,Trang chi tiết sản phẩm,số,89.2,100.0,96.9,không,3
+star_1,Số đánh giá 1 sao,Trang chi tiết sản phẩm,số,89.2,100.0,96.9,không,11
+n_variants,Số biến thể,Trang chi tiết sản phẩm,số,0.7,3.1,2.4,có,3
+variant_names,Tên biến thể,Trang chi tiết sản phẩm,chữ,18.7,7.1,10.5,không,Đen - ANC | Trắng - ANC | Xanh lam - ANC
+bluetooth_version,Phiên bản Bluetooth,Trang chi tiết sản phẩm,số,14.4,27.8,24.0,có,5.4
+battery_hours,Thời lượng pin (giờ),Trang chi tiết sản phẩm,chữ,60.8,71.7,68.6,có,75
+waterproof,Chống nước,Trang chi tiết sản phẩm,chữ,43.9,58.8,54.5,có,Có
+model,Model,Trang chi tiết sản phẩm,chữ,36.5,51.2,47.0,không,hitune max5c
+connection,Kết nối,Trang chi tiết sản phẩm,chữ,97.3,91.2,93.0,có,Không dây
+driver_type,Loại driver,Trang chi tiết sản phẩm,chữ,6.5,10.3,9.2,có,Năng động
+impedance,Trở kháng,Trang chi tiết sản phẩm,chữ,20.9,35.4,31.3,có,32 ohm
+warranty,Thời gian bảo hành,Trang chi tiết sản phẩm,chữ,4.1,3.1,3.4,có,18 tháng
+warranty_type,Loại bảo hành,Trang chi tiết sản phẩm,chữ,1.1,3.6,2.9,có,Bảo hành của nhà sản xuất quốc tế
+is_authentic_guarantee,Cam kết chính hãng (0/1),Trang chi tiết sản phẩm,0/1,0.7,3.1,2.4,có,1
+cod_available,Hỗ trợ COD (0/1),Trang chi tiết sản phẩm,0/1,89.2,100.0,96.9,không,1
+shipping_fee,Phí giao tiêu chuẩn (VND),Trang chi tiết sản phẩm,số,12.6,8.0,9.4,có,19600
+delivery_time,Thời gian giao dự kiến,Trang chi tiết sản phẩm,chữ,20.0,11.8,14.1,không,Đảm bảo nhận vào 15-18 thg 11
+n_promotions,Số khuyến mãi/voucher,Trang chi tiết sản phẩm,số,89.2,100.0,96.9,không,2
+specs_raw,Toàn bộ thông số (JSON),Trang chi tiết sản phẩm,chữ,0.7,3.1,2.4,không,"{""Thương hiệu"": ""UGREEN"", ""Thời gian sử "
+shop_age_years,Số năm shop hoạt động (giao diện),Trang chi tiết sản phẩm,số,39.4,61.0,54.8,có,5
+reviews_with_media,Số đánh giá có hình/video,Trang chi tiết sản phẩm,số,11.5,3.1,5.5,có,219
+review_tag_repurchase,Số đánh giá gắn nhãn 'Khách đã mua lại',Trang chi tiết sản phẩm,số,11.5,3.1,5.5,có,13
+review_tags_raw,Nhãn đánh giá (chuỗi gốc),Trang chi tiết sản phẩm,chữ,54.5,65.3,62.2,không,Đánh giá(621) | Có hình/video(219) | Khá
+detail_status,Trạng thái lấy chi tiết,Thông tin quá trình thu thập,chữ,0.0,0.0,0.0,không,ok
+detail_time,Thời điểm lấy chi tiết,Thông tin quá trình thu thập,chữ,0.5,3.1,2.3,không,2026-11-13 11:01:31
+battery_hours_num,"Thời lượng pin (giờ, số)",Tính/suy ra khi xử lý,số,61.3,72.0,68.9,có,75.0
+bluetooth_version_num,Phiên bản Bluetooth (số),Tính/suy ra khi xử lý,số,14.6,30.8,26.2,có,5.4
+impedance_ohm,"Trở kháng (ohm, số)",Tính/suy ra khi xử lý,số,32.4,42.9,39.9,có,32.0
+warranty_months,"Thời gian bảo hành (tháng, số; 0 = không bảo hành)",Tính/suy ra khi xử lý,số,4.1,3.1,3.4,có,18.0
+search_query,Từ khóa tìm kiếm đã dùng để tìm ra sản phẩm,Thông tin quá trình thu thập,chữ,0.0,0.0,0.0,có,tai nghe bluetooth
+dot_thu_thap,"Đợt thu thập: 1 = 444 sản phẩm (13/11), 2 = 1106 sản phẩm mở rộng (19–28/11)",Thông tin quá trình thu thập,số,0.0,0.0,0.0,không,1
+co_chi_tiet,"1 = đã lấy được trang chi tiết, 0 = chỉ có dữ liệu trang tìm kiếm",Thông tin quá trình thu thập,0/1,0.0,0.0,0.0,có,1
+ghi_chu_sua,Các giá trị được điền/suy ra khi sửa dữ liệu đợt 2 (minh bạch nguồn),Thông tin quá trình thu thập,chữ,0.0,0.0,0.0,không,
+location_nhom,Nhóm nơi gửi hàng: TP.HCM / Hà Nội / Tỉnh khác / Nước ngoài,Tính/suy ra khi xử lý,chữ,0.5,0.0,0.1,có,TP.HCM
+la_tai_nghe,"1 = sản phẩm là tai nghe (theo tên), 0 = phụ kiện/không phải tai nghe",Tính/suy ra khi xử lý,0/1,0.0,0.0,0.0,có,1
+danh_muc_sai,1 = shop chọn danh mục không thuộc 'Các loại tai nghe',Tính/suy ra khi xử lý,0/1,0.0,0.0,0.0,có,0
+trung_lap,1 = trùng tên + shop với một dòng phía trên (nên bỏ khi phân tích),Tính/suy ra khi xử lý,0/1,0.0,0.0,0.0,có,0
