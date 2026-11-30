@@ -1,8 +1,8 @@
-Loại các feature không có tác dugj tính toán: crawl_time, search_page, name, brand_id, sku_id, categorical_id, location, seller_name, seller_id, shop_id, url, response_time_raw, seller_tags_raw, variant_names, warranty_type, delivery_time, shipping_fee, detail_time, search_query, dot_thu_thap, la_tai_nghe, dot_cao, danh_muc_sai, trung_lap, sai_danh_muc, brand_tu_ten, ship_tu_dom, thieu_chi_tiet, rank_in_page, item_id, category_ids, original_price, specs_raw, detail_status
+Loại các feature không có tác dugj tính toán: crawl_time, name, brand_id, sku_id, categorical_id, location, seller_name, seller_id, shop_id, url, response_time_raw, seller_tags_raw, variant_names, warranty_type, delivery_time, shipping_fee, detail_time, search_query, dot_thu_thap, la_tai_nghe, dot_cao, danh_muc_sai, trung_lap, sai_danh_muc, brand_tu_ten, ship_tu_dom, thieu_chi_tiet, item_id, category_ids, original_price, specs_raw, detail_status
 
 Loại các feature missing_value cao(>45%): chat_response_rate, category_path, connection, shop_age_years, reviews_with_media, review_tag_repurchase, ghi_chu_sua, 'chat_response_rate', 'star_5', 'star_4', 'star_3', 'star_1', 'star_2', 'n_promotions', 'cod_available', 'battery_hours_num', 'battery_hours', 'review_tags_raw', 'response_time_raw', 'shop_age_years', 'waterproof', 'model'
 
 loại các feature bị trùng ý nghĩa với feature khác: discount_raw, sold_raw, store_sold_raw, seller_tags_raw, rating_count_detail, review_tags_raw, battery_hours_num, bluetooth_version_num, impedance, warranty, is_authentic_guarantee
 
-Loại các feature chỉ có 1 giá trị: is_sponsored, in_stock, seller_tags_raw, is_new_seller, co_chi_tiet
+Loại các feature chỉ có 1 giá trị: seller_tags_raw, is_new_seller, co_chi_tiet
 
